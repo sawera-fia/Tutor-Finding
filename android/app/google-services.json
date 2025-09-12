@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "596764023190",
+    "project_id": "trystuddy",
+    "storage_bucket": "trystuddy.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:596764023190:android:7ae5b85c8ae0f8f9fda5b7",
+        "android_client_info": {
+          "package_name": "com.example.trystuddy"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBuEY9ejuFCx5cSCTMgX8Io8pHYjQ5BqjE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
