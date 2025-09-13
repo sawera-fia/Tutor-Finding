@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:trystuddy/services/auth_service.dart';
 import 'SignUp.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -12,19 +13,32 @@ class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _isLoading = false;
+  final _authService = AuthService();
 
   void _login() async {
+    if (_isLoading) return; // ✅ Prevent double taps
     setState(() => _isLoading = true);
 
-    // TODO: Integrate FirebaseAuth signInWithEmailAndPassword here
-    await Future.delayed(const Duration(seconds: 2)); // mock delay
+    final email = _emailController.text.trim();
+    final password = _passwordController.text.trim();
+
+    print("🔄 Attempting login for $email...");
+
+    var user = await _authService.signIn(email, password);
+
+    if (user != null) {
+      print("✅ Logged in successfully as ${user.email}");
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("Logged in as ${user.email} ✅")),
+      );
+    } else {
+      print("❌ Login failed for $email");
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Login failed. Please try again.")),
+      );
+    }
 
     setState(() => _isLoading = false);
-
-    // After login → Navigate to dashboard based on role
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text("Logged in successfully!")),
-    );
   }
 
   @override
@@ -39,7 +53,7 @@ class _LoginScreenState extends State<LoginScreen> {
               const Icon(Icons.school, size: 80, color: Colors.blue),
               const SizedBox(height: 20),
               const Text(
-                "Studdy Buddy Login",
+                "Login Page",
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 30),
@@ -57,14 +71,14 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 25),
 
-              _isLoading
-                  ? const CircularProgressIndicator()
-                  : ElevatedButton(
-                      onPressed: _login,
-                      style: ElevatedButton.styleFrom(
-                          minimumSize: const Size(double.infinity, 50)),
-                      child: const Text("Login"),
-                    ),
+              ElevatedButton(
+                onPressed: _isLoading ? null : _login, // ✅ Disabled when loading
+                style: ElevatedButton.styleFrom(
+                    minimumSize: const Size(double.infinity, 50)),
+                child: _isLoading
+                    ? const CircularProgressIndicator(color: Colors.white)
+                    : const Text("Login"),
+              ),
 
               const SizedBox(height: 20),
 

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'main.dart'; // for RoleBasedWrapper
+import 'package:trystuddy/Screens/RoleBasedWrapper.dart'; // ✅ correct import
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -15,15 +15,24 @@ class _SplashScreenState extends State<SplashScreen> {
     Future.delayed(const Duration(seconds: 2), () {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (_) => const RoleBasedWrapper()),
+        MaterialPageRoute(
+          builder: (_) => RoleBasedWrapper(), // ❌ remove const if RoleBasedWrapper is not const
+        ),
       );
     });
-  }
+  }                                                                                                                                      
+
 
   @override
   Widget build(BuildContext context) {
     return const Scaffold(
-      body: Center(child: Text("Studdy Buddy")),
+      body: Center(
+        child: Text(
+          "Studdy Buddy",
+          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+        ),
+      ),
     );
   }
 }
+
